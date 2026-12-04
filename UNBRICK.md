@@ -2,27 +2,15 @@
 
 
 
-If OnyxOS fails to boot, flash stock firmware with NetOdin.
+If OnyxOS fails to boot, flash stock One UI 8 firmware with NetOdin.
 
 
 
 \## Download Stock Firmware
 
-Go to SamFW.com, search SM-R860, download your CSC version.
+Go to SamFW.com, search SM-R860, download latest One UI 8 version for your CSC.
 
 Link: https://samfw.com/firmware/SM-R860
-
-
-
-\## Files you need from stock firmware:
-
-\- AP\_R860...tar.md5
-
-\- BL\_R860...tar.md5
-
-\- CP\_R860...tar.md5
-
-\- CSC\_R860...tar.md5
 
 
 
@@ -30,13 +18,13 @@ Link: https://samfw.com/firmware/SM-R860
 
 1\. Put watch in Download Mode
 
-2\. Open NetOdin, load AP, BL, CP, CSC
+2\. Load AP, BL, CP, CSC from the One UI 8 firmware
 
 3\. Click Start
 
-4\. Watch will reboot to stock
+4\. Watch reboots to stock One UI 8
 
 
 
-Do NOT flash OnyxOS without downloading stock firmware first.
+Do NOT flash OnyxOS without downloading One UI 8 stock firmware first.
 
