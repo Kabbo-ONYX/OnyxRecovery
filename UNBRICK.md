@@ -28,3 +28,11 @@ Link: https://samfw.com/firmware/SM-R860
 
 Do NOT flash OnyxOS without downloading One UI 8 stock firmware first.
 
+
+
+\## Download NetOdin
+
+Get NetOdin from XDA - search "NetOdin for Galaxy Watch 4"
+
+Do NOT download NetOdin from random sites, only XDA.
+
