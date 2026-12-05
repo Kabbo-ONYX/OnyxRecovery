@@ -1,0 +1,43 @@
+name: Build OnyxRecovery
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout OnyxRecovery
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git repo python3 curl zip
+
+      - name: Init TWRP source
+        run: |
+          mkdir -p ~/twrp
+          cd ~/twrp
+          repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
+          repo sync -j4 --fail-fast
+
+      - name: Copy Onyx device + kernel
+        run: |
+          cp -r $GITHUB_WORKSPACE/device ~/twrp/device/samsung/
+          cp -r $GITHUB_WORKSPACE/kernel ~/twrp/kernel/samsung/
+
+      - name: Build recovery.img
+        run: |
+          cd ~/twrp
+          source build/envsetup.sh
+          lunch twrp_r860-eng
+          mka recoveryimage -j4
+
+      - name: Upload recovery.img
+        uses: actions/upload-artifact@v4
+        with:
+          name: OnyxRecovery
+          path: ~/twrp/out/target/product/r860/recovery.img
