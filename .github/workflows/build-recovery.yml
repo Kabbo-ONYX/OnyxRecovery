@@ -26,8 +26,8 @@ jobs:
 
       - name: Copy Onyx device + kernel
         run: |
-          cp -r $GITHUB_WORKSPACE/device ~/twrp/device/samsung/
-          cp -r $GITHUB_WORKSPACE/kernel ~/twrp/kernel/samsung/
+    cp -r $GITHUB_WORKSPACE/device/samsung/r860 ~/twrp/device/samsung/
+    cp -r $GITHUB_WORKSPACE/kernel ~/twrp/kernel/
 
       - name: Build recovery.img
         run: |
