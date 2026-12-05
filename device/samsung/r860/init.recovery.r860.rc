@@ -6,3 +6,12 @@ on init
 # Power button = Select / Power
 on property:sys.boot_completed=1
     setprop ro.onyx.device r860
+
+on init
+    start adbd
+
+service adbd /sbin/adbd --root_seclabel=u:r:su:s0
+    class core
+    socket adbd stream 660 system system
+    disabled
+    seclabel u:r:adbd:s0
