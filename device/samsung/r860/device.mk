@@ -49,3 +49,8 @@ PRODUCT_NAME := twrp_r860
 PRODUCT_BRAND := samsung
 PRODUCT_MODEL := SM-R860
 PRODUCT_MANUFACTURER := samsung
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.adb.secure=1 \
+    ro.debuggable=1 \
+    persist.sys.usb.config=adb

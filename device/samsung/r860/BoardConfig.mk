@@ -57,11 +57,6 @@ TARGET_USES_LOGD := true
 TWRP_INCLUDE_LOGCAT := true
 TW_INCLUDE_CRYPTO := true
 BOARD_SUPPRESS_SECURE_ERASE := true
-# ADB in recovery
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.adb.secure=1 \
-    ro.debuggable=1 \
-    persist.sys.usb.config=adb
 
 # Samsung Watch 4 USB IDs
 PRODUCT_VENDOR := 0x04e8
