@@ -23,10 +23,13 @@ jobs:
           cd ~/twrp
           repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
           repo sync -j4 --fail-fast
-      - name: Copy Onyx device + kernel
+       - name: Copy Onyx device + kernel
         run: |
-          cp -r ${{github.workspace }}/device/samsung/r860 ~/twrp/device/samsung/
-          cp -r ${{github.workspace }}/kernel ~/twrp/kernel/
+          rm -rf ~/twrp/device/samsung/r860
+          cp -r device/samsung/r860 ~/twrp/device/samsung/
+          rm -rf ~/twrp/kernel/samsung
+          cp -r kernel ~/twrp/kernel/
+          ls ~/twrp/device/samsung/r860/
       - name: Build recovery.img
         run: |
           cd ~/twrp
