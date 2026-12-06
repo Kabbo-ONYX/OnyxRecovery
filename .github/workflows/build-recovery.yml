@@ -31,7 +31,7 @@ jobs:
           cd ~/twrp
           source build/envsetup.sh
           lunch twrp_r860-eng
-          mka recoveryimage -j4
+          mka recoveryimage -j4 ALLOW_MISSING_DEPENDENCIES=true
       - name: Upload recovery.img
         uses: actions/upload-artifact@v4
         with:
