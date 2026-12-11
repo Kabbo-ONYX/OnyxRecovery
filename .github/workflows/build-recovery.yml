@@ -25,7 +25,9 @@ jobs:
           cp -r device/samsung/r860/. ~/twrp/device/samsung/r860/
           mkdir -p ~/twrp/kernel/samsung
           cp -r kernel/samsung/r860 ~/twrp/kernel/samsung/
-          ls ~/twrp/device/samsung/r860/
+          ls ~/twrp/kernel/samsung/r860/arch/arm64/configs/
+          ls ~/twrp/device/samsung/r860/ 
+
       - name: Build recovery.img
         run: |
           cd ~/twrp
